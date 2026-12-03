@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# 馆外补听席：公开文字导览的资格、来源核验、逐段校读、拼接、送达与回执。
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE="$(cd "$SCRIPT_DIR/.." && pwd)"
+export PYTHONPATH="$WORKSPACE${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m subtitle_sim supplement "$@"
